@@ -13,7 +13,17 @@ try {
         "-DBOOST_JSON_NO_LIB", "-I$boost", "-ffile-prefix-map=$boost=boost-headers")
     & g++.exe @common -c src/json.cpp -o .build/json.o
     if ($LASTEXITCODE -ne 0) { throw "Boost.JSON build failed" }
-    & g++.exe @common -Wall -Wextra -static -s -municode -mconsole src/gate.cpp .build/json.o -lbcrypt "-Wl,--no-insert-timestamp" -o .build/EngGate.exe
+    # Recent MSYS2 Boost.JSON uses the compiled Boost.Charconv library.
+    # Boost 1.82 also works from a headers-only tree, with no extra archive.
+    $extra = @()
+    $libDir = Join-Path (Split-Path $boost -Parent) "lib"
+    if (Test-Path -LiteralPath $libDir) {
+        $archive = Get-ChildItem -LiteralPath $libDir -Filter "libboost_charconv*.a" -File |
+            Where-Object { $_.Name -notmatch '\.dll\.a$|-gd-' } |
+            Sort-Object { $_.Name.Length } | Select-Object -First 1
+        if ($archive) { $extra += $archive.FullName }
+    }
+    & g++.exe @common -Wall -Wextra -static -s -municode -mconsole src/gate.cpp .build/json.o @extra -lbcrypt "-Wl,--no-insert-timestamp" -o .build/EngGate.exe
     if ($LASTEXITCODE -ne 0) { throw "EngGate build failed" }
     Get-Item .build/EngGate.exe | Select-Object FullName, Length
 } finally {
