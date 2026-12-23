@@ -1,0 +1,28 @@
+name: Windows
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-boost
+      - name: Build with MinGW-w64
+        shell: msys2 {0}
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File build.ps1 -BoostInclude "$(cygpath -m /ucrt64/include)"
+      - name: Exercise stdio lifecycle
+        shell: pwsh
+        run: |
+          python examples/demo.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/regression.py

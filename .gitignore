@@ -1,0 +1,13 @@
+.build/
+build/
+*.exe
+*.o
+*.obj
+*.log
+*.enggate.json
+*.tmp.*
+__pycache__/
+*.pyc
+.vscode/
+.env
+*.zip
