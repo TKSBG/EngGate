@@ -21,7 +21,10 @@ try {
         $archive = Get-ChildItem -LiteralPath $libDir -Filter "libboost_charconv*.a" -File |
             Where-Object { $_.Name -notmatch '\.dll\.a$|-gd-' } |
             Sort-Object { $_.Name.Length } | Select-Object -First 1
-        if ($archive) { $extra += $archive.FullName }
+        if ($archive) {
+            # MSYS2 enables float128 conversions in the static archive.
+            $extra += @($archive.FullName, "-lquadmath")
+        }
     }
     & g++.exe @common -Wall -Wextra -static -s -municode -mconsole src/gate.cpp .build/json.o @extra -lbcrypt "-Wl,--no-insert-timestamp" -o .build/EngGate.exe
     if ($LASTEXITCODE -ne 0) { throw "EngGate build failed" }
