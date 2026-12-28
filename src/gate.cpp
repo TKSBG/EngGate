@@ -1,3 +1,4 @@
+#include "version.h"
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
@@ -610,9 +611,14 @@ struct Gate {
     }
 };
 int wmain(int argc, wchar_t **argv) {
+    if (argc == 2 && wstring(argv[1]) == L"--version") {
+        sendline(GetStdHandle(STD_OUTPUT_HANDLE), "EngGate " ENGGATE_VERSION " | " ENGGATE_MAINTAINER " | " ENGGATE_HOME);
+        return 0;
+    }
     if (argc == 1 || (argc == 2 && wstring(argv[1]) == L"--help")) {
-        sendline(GetStdHandle(STD_OUTPUT_HANDLE), R"(EngGate 0.1.0 | Windows stdio MCP gateway
+        sendline(GetStdHandle(STD_OUTPUT_HANDLE), "EngGate " ENGGATE_VERSION " | " ENGGATE_MAINTAINER R"( | Windows stdio MCP gateway
 Usage: EngGate.exe [options] -- program.exe [arguments...]
+       EngGate.exe --version
 
   --idle N           Seconds before closing idle stdin (default 180, 0 disables)
   --catalog FILE     Opt in to discovery caching in a private *.enggate.json

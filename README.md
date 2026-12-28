@@ -1,5 +1,7 @@
 # EngGate · On-demand MCP servers for Windows
 
+Designed and maintained by [TKSBG](https://github.com/TKSBG) · [Contributors](AUTHORS.md) · [Citation](CITATION.cff)
+
 **List tools before the worker starts. Keep the same worker while a drawing is bound. Let it exit when the work is done.** EngGate is a Windows x64 executable that sits between an MCP client and one local stdio server. Once it learns a stable tool catalog, later sessions can browse those tools without launching the server.
 
 [简体中文](README.zh-CN.md) · [Download for Windows x64](https://github.com/TKSBG/EngGate/releases/latest) · [JSON and TOML config](docs/behavior.md#client-configuration) · [Session rules](docs/behavior.md#session-rules) · [16 regression tests](tests/regression.py)
@@ -96,6 +98,7 @@ The source uses C++17, MinGW-w64 GCC with POSIX threads and Boost.JSON. Point `-
 
 ```powershell
 .\build.ps1 -BoostInclude C:\deps\boost_1_82_0
+.\.build\EngGate.exe --version
 .\.build\EngGate.exe --help
 python examples/demo.py .build/EngGate.exe
 python tests/regression.py .build/EngGate.exe

@@ -1,5 +1,7 @@
 # EngGate · 让 Windows MCP 后端按需运行
 
+项目设计与维护 · [TKSBG](https://github.com/TKSBG)　·　[项目来源](AUTHORS.md)　·　[引用信息](CITATION.cff)
+
 **打开客户端就能看到工具，调用时才启动后端，绑定图纸后保留同一个进程。** EngGate 是一个 Windows x64 可执行文件，放在 MCP 客户端和本地 stdio 服务之间。开启目录缓存并完成首次学习后，后续会话可以在后端尚未启动时列出工具。
 
 [English](README.md) · [下载 Windows x64 发行包](https://github.com/TKSBG/EngGate/releases/latest) · [JSON 和 TOML 配置](docs/behavior.md#client-configuration) · [运行边界](docs/behavior.md#session-rules) · [16 项回归测试](tests/regression.py)
@@ -96,6 +98,7 @@ EngGate 通过 Windows `CreateProcessW` 直接启动后端。它暂存等待中�
 
 ```powershell
 .\build.ps1 -BoostInclude C:\deps\boost_1_82_0
+.\.build\EngGate.exe --version
 .\.build\EngGate.exe --help
 python examples/demo.py .build/EngGate.exe
 python tests/regression.py .build/EngGate.exe

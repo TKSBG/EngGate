@@ -26,7 +26,9 @@ try {
             $extra += @($archive.FullName, "-lquadmath")
         }
     }
-    & g++.exe @common -Wall -Wextra -static -s -municode -mconsole src/gate.cpp .build/json.o @extra -lbcrypt "-Wl,--no-insert-timestamp" -o .build/EngGate.exe
+    & windres.exe -I src -i src/version.rc -o .build/version.o -O coff
+    if ($LASTEXITCODE -ne 0) { throw "Version resource build failed" }
+    & g++.exe @common -Wall -Wextra -static -s -municode -mconsole src/gate.cpp .build/json.o .build/version.o @extra -lbcrypt "-Wl,--no-insert-timestamp" -o .build/EngGate.exe
     if ($LASTEXITCODE -ne 0) { throw "EngGate build failed" }
     Get-Item .build/EngGate.exe | Select-Object FullName, Length
 } finally {
